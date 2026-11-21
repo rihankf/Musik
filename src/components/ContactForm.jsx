@@ -66,7 +66,7 @@ export default function ContactForm() {
                   id="clientName"
                   name="name"
                   className="form-input"
-                  placeholder="Contoh: Rian Pratama…"
+                  placeholder="Contoh: Nama Lengkap…"
                   autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
