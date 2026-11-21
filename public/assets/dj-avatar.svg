@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a" />
+      <stop offset="50%" stop-color="#120e29" />
+      <stop offset="100%" stop-color="#021820" />
+    </linearGradient>
+    <linearGradient id="neonRimCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+    <linearGradient id="neonRimPurple" x1="100%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd00ff" />
+      <stop offset="100%" stop-color="#ff007f" />
+    </linearGradient>
+    <filter id="neonAvatarGlow">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="700" rx="32" fill="url(#avatarBg)" />
+
+  <circle cx="200" cy="280" r="180" fill="#00f2fe" opacity="0.18" />
+  <circle cx="420" cy="300" r="180" fill="#bd00ff" opacity="0.18" />
+
+  <path d="M 120 680 C 120 540 180 500 230 480 L 300 500 L 370 480 C 420 500 480 540 480 680 Z" fill="#151b2e" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+  <path d="M 230 480 L 285 580 L 300 680" stroke="url(#neonRimCyan)" stroke-width="3" fill="none" filter="url(#neonAvatarGlow)" />
+  <path d="M 370 480 L 315 580 L 300 680" stroke="url(#neonRimPurple)" stroke-width="3" fill="none" filter="url(#neonAvatarGlow)" />
+
+  <rect x="270" y="420" width="60" height="80" rx="10" fill="#1c243d" />
+
+  <ellipse cx="300" cy="340" rx="90" ry="110" fill="#182038" />
+
+  <path d="M 220 320 C 240 310 360 310 380 320 L 375 365 C 340 375 260 375 225 365 Z" fill="#090a12" stroke="url(#neonRimCyan)" stroke-width="3" filter="url(#neonAvatarGlow)" />
+  <line x1="230" y1="342" x2="370" y2="342" stroke="#00f2fe" stroke-width="2" opacity="0.8" />
+
+  <path d="M 180 320 C 180 180 420 180 420 320" fill="none" stroke="#252f4a" stroke-width="26" stroke-linecap="round" />
+  <path d="M 200 310 C 200 200 400 200 400 310" fill="none" stroke="url(#neonRimPurple)" stroke-width="4" filter="url(#neonAvatarGlow)" />
+  <rect x="160" y="290" width="38" height="90" rx="19" fill="#0e1322" stroke="url(#neonRimCyan)" stroke-width="3" filter="url(#neonAvatarGlow)" />
+  <rect x="402" y="290" width="38" height="90" rx="19" fill="#0e1322" stroke="url(#neonRimPurple)" stroke-width="3" filter="url(#neonAvatarGlow)" />
+
+  <g stroke="rgba(0, 242, 254, 0.4)" stroke-width="3" stroke-linecap="round">
+    <line x1="60" y1="340" x2="60" y2="360" />
+    <line x1="80" y1="310" x2="80" y2="390" />
+    <line x1="100" y1="280" x2="100" y2="420" />
+    <line x1="120" y1="330" x2="120" y2="370" />
+  </g>
+  <g stroke="rgba(189, 0, 255, 0.4)" stroke-width="3" stroke-linecap="round">
+    <line x1="480" y1="330" x2="480" y2="370" />
+    <line x1="500" y1="280" x2="500" y2="420" />
+    <line x1="520" y1="310" x2="520" y2="390" />
+    <line x1="540" y1="340" x2="540" y2="360" />
+  </g>
+
+  <rect x="180" y="615" width="240" height="42" rx="21" fill="rgba(0,0,0,0.7)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+  <circle cx="205" cy="636" r="5" fill="#00f2fe" filter="url(#neonAvatarGlow)" />
+  <text x="305" y="642" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14" fill="#ffffff" letter-spacing="4" text-anchor="middle">DJ AERO • LIVE</text>
+</svg>

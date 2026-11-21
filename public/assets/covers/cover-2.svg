@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0518" />
+      <stop offset="50%" stop-color="#240046" />
+      <stop offset="100%" stop-color="#10002b" />
+    </linearGradient>
+    <linearGradient id="magentaPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff007f" />
+      <stop offset="100%" stop-color="#9d4edd" />
+    </linearGradient>
+    <filter id="glowPink">
+      <feGaussianBlur stdDeviation="7" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bgGrad2)" />
+  
+  <g stroke="rgba(255, 0, 127, 0.2)" stroke-width="1.5">
+    <line x1="100" y1="400" x2="0" y2="600" />
+    <line x1="200" y1="400" x2="120" y2="600" />
+    <line x1="300" y1="400" x2="300" y2="600" />
+    <line x1="400" y1="400" x2="480" y2="600" />
+    <line x1="500" y1="400" x2="600" y2="600" />
+    <line x1="50" y1="450" x2="550" y2="450" />
+    <line x1="0" y1="520" x2="600" y2="520" />
+  </g>
+
+  <circle cx="300" cy="240" r="130" fill="none" stroke="url(#magentaPink)" stroke-width="6" filter="url(#glowPink)" />
+  <circle cx="300" cy="240" r="105" fill="#15002a" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+  
+  <path d="M 200 310 L 220 270 L 240 270 L 250 250 L 270 250 L 280 230 L 300 210 L 320 230 L 340 260 L 360 260 L 380 290 L 400 310 Z" fill="#3c096c" opacity="0.8" />
+
+  <rect x="235" y="100" width="130" height="34" rx="17" fill="rgba(255, 0, 127, 0.2)" stroke="#ff007f" stroke-width="1.5" filter="url(#glowPink)" />
+  <text x="300" y="122" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" fill="#ffffff" letter-spacing="4" text-anchor="middle">VIP REMIX</text>
+
+  <text x="300" y="380" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="30" fill="#ffffff" letter-spacing="6" text-anchor="middle">MIDNIGHT TOKYO</text>
+  <text x="300" y="415" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13" fill="#ff007f" letter-spacing="4" text-anchor="middle">DJ AERO • FUTURE HOUSE EDIT</text>
+</svg>
