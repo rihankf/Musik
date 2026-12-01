@@ -13,12 +13,12 @@ export default function Hero({ djData }) {
                 <span className="equalizer-bar" style={{ background: '#1ed760' }}></span>
                 <span className="equalizer-bar" style={{ background: '#1ed760' }}></span>
               </span>
-              <span>KARYA MUSIK TERBARU KINI DI SPOTIFY</span>
+              <span>STREAM THE COLLECTION ON SPOTIFY &amp; APPLE MUSIC AND MORE</span>
             </div>
 
             <h1 className="hero-title">
-              MERASAKAN ENERGI <br />
-              <span className="glow-cyan text-gradient">ELECTRONIC BEATS</span> &amp; BASS
+              UNLEASH THE ENERGY <br></br>
+              <span className="glow-cyan text-gradient">OF</span> &amp; ELECTRONIC MUSIC
             </h1>
 
             <p className="hero-desc">{djData.shortBio}</p>
@@ -37,11 +37,19 @@ export default function Hero({ djData }) {
                 <span>Dengarkan di Spotify</span>
               </a>
 
-              <a href="#music" className="btn btn-outline">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              <a
+                href={djData.socialLinks.appleMusic}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-apple-music"
+                aria-label="Dengarkan seluruh karya musik di Apple Music (buka di tab baru)"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" fill="currentColor" />
+                  <circle cx="18" cy="16" r="3" fill="currentColor" />
                 </svg>
-                <span>Jelajahi Rilisan Musik</span>
+                <span>Dengarkan di Apple Music</span>
               </a>
             </div>
 
@@ -49,6 +57,20 @@ export default function Hero({ djData }) {
             <div className="hero-social-strip">
               <span>Follow &amp; Stream:</span>
               <div className="hero-social-icons">
+                <a
+                  href={djData.socialLinks.appleMusic}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-social-icon"
+                  aria-label="Dengarkan di Apple Music"
+                  title="Apple Music"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" fill="currentColor" />
+                    <circle cx="18" cy="16" r="3" fill="currentColor" />
+                  </svg>
+                </a>
                 <a
                   href={djData.socialLinks.instagram}
                   target="_blank"
@@ -68,15 +90,6 @@ export default function Hero({ djData }) {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                 </a>
                 <a
-                  href={djData.socialLinks.soundcloud}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-social-icon"
-                  aria-label="Dengarkan di SoundCloud"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-7.54 16.58A6 6 0 0 0 9 22h9a5 5 0 0 0 2-9.59A10 10 0 0 0 12 2z"></path></svg>
-                </a>
-                <a
                   href={djData.socialLinks.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -93,27 +106,32 @@ export default function Hero({ djData }) {
           <div className="hero-visual">
             <div className="hero-card-glow" aria-hidden="true"></div>
             <div className="hero-card-inner">
-              <div className="hero-avatar-wrapper">
+              <div className="hero-logo-wrapper">
                 <img
-                  src="/assets/dj-avatar.svg"
-                  alt={`Potret resmi ${djData.artistName}`}
-                  className="hero-avatar-img"
-                  width="440"
-                  height="513"
+                  src={djData.heroLogo || '/assets/logo.png'}
+                  alt={`Logo resmi ${djData.artistName}`}
+                  className="hero-logo-img"
+                  width="400"
+                  height="400"
                   fetchPriority="high"
+                  onError={(e) => {
+                    if (!e.currentTarget.src.endsWith('/assets/dj-avatar.svg')) {
+                      e.currentTarget.src = '/assets/dj-avatar.svg';
+                    }
+                  }}
                 />
-                <div className="hero-floating-badge">
-                  <div className="hero-badge-info">
-                    <h4>{djData.artistName}</h4>
-                    <p>{djData.subTagline}</p>
-                  </div>
-                  <div className="equalizer" aria-hidden="true">
-                    <div className="equalizer-bar"></div>
-                    <div className="equalizer-bar"></div>
-                    <div className="equalizer-bar"></div>
-                    <div className="equalizer-bar"></div>
-                    <div className="equalizer-bar"></div>
-                  </div>
+              </div>
+              <div className="hero-floating-badge">
+                <div className="hero-badge-info">
+                  <h4>{djData.artistName}</h4>
+                  <p>{djData.subTagline}</p>
+                </div>
+                <div className="equalizer" aria-hidden="true">
+                  <div className="equalizer-bar"></div>
+                  <div className="equalizer-bar"></div>
+                  <div className="equalizer-bar"></div>
+                  <div className="equalizer-bar"></div>
+                  <div className="equalizer-bar"></div>
                 </div>
               </div>
             </div>

@@ -9,7 +9,7 @@ export default function Navbar({ artistName, spotifyUrl }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = ['home', 'featured', 'music', 'about', 'tour', 'contact'];
+      const sections = ['home', 'featured', 'music', 'about', 'contact'];
       const scrollPos = window.scrollY + 140;
 
       for (const sectionId of sections) {
@@ -36,7 +36,7 @@ export default function Navbar({ artistName, spotifyUrl }) {
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
       <div className="container">
-        <a href="#home" className="nav-brand" aria-label={`${artistName} - Beranda`}>
+        <a href="#home" className="nav-brand" aria-label={`${artistName} - Home`}>
           <div className="nav-logo-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="12" y1="2" x2="12" y2="22"></line>
@@ -58,7 +58,7 @@ export default function Navbar({ artistName, spotifyUrl }) {
             className={`nav-link ${activeSection === 'home' ? 'active' : ''}`}
             onClick={handleLinkClick}
           >
-            Beranda
+            Home
           </a>
           <a
             href="#featured"
@@ -72,28 +72,21 @@ export default function Navbar({ artistName, spotifyUrl }) {
             className={`nav-link ${activeSection === 'music' ? 'active' : ''}`}
             onClick={handleLinkClick}
           >
-            Karya Musik
+            Playlist
           </a>
           <a
             href="#about"
             className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}
             onClick={handleLinkClick}
           >
-            Tentang DJ
-          </a>
-          <a
-            href="#tour"
-            className={`nav-link ${activeSection === 'tour' ? 'active' : ''}`}
-            onClick={handleLinkClick}
-          >
-            Jadwal Gigs
+            About
           </a>
           <a
             href="#contact"
             className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`}
             onClick={handleLinkClick}
           >
-            Booking &amp; Kontak
+            Booking &amp; Contact
           </a>
         </nav>
 

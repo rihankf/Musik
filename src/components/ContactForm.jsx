@@ -1,31 +1,86 @@
 import React, { useState } from 'react';
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    date: '',
-    type: '',
-    message: ''
-  });
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+const INITIAL_FORM_DATA = {
+  name: '',
+  email: '',
+  date: '',
+  type: '',
+  message: ''
+};
 
-  const handleSubmit = (e) => {
+/**
+ * Builds a mailto fallback URL with pre-filled subject and booking details.
+ */
+function buildMailtoUrl(targetEmail, artistName, data) {
+  const subject = `[Booking / Kolaborasi] ${data.name || 'Promotor'} - ${data.type || 'Umum'}`;
+  const body = [
+    `Halo ${artistName}, saya ingin menghubungi terkait booking / kolaborasi:`,
+    '',
+    `Nama / Promotor: ${data.name || '-'}`,
+    `Email: ${data.email || '-'}`,
+    `Perkiraan Tanggal Acara: ${data.date || '-'}`,
+    `Tipe Acara / Kolaborasi: ${data.type || '-'}`,
+    `Detail Pesan & Venue:`,
+    `${data.message || '-'}`
+  ].join('\n');
+
+  return `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export default function ContactForm({ djData }) {
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [fallbackMailtoUrl, setFallbackMailtoUrl] = useState('');
+
+  const contactEmail = djData?.contact?.email || 'voguerecdjphillips@gmail.com';
+  const artistName = djData?.artistName || 'DJ PHILLIPS';
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    if (status === 'submitting') return;
 
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setFormData({
-        name: '',
-        email: '',
-        date: '',
-        type: '',
-        message: ''
+    setStatus('submitting');
+    setFeedbackMessage('');
+    setFallbackMailtoUrl('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          date: formData.date || '-',
+          type: formData.type,
+          message: formData.message,
+          _subject: `Booking / Kolaborasi Baru - ${formData.name} (${formData.type})`,
+          _replyto: formData.email,
+          _template: 'table',
+          _honey: honeypot
+        })
       });
-    }, 1200);
+
+      const result = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && result.success !== false && result.success !== 'false';
+
+      if (!isSuccess) {
+        throw new Error(result.message || 'Gagal mengirim pesan melalui layanan email.');
+      }
+
+      setStatus('success');
+      setFeedbackMessage(`Pesan booking Anda berhasil dikirim ke ${contactEmail}. Kami akan segera menghubungi Anda kembali.`);
+      setFormData(INITIAL_FORM_DATA);
+      setHoneypot('');
+    } catch {
+      setStatus('error');
+      setFallbackMailtoUrl(buildMailtoUrl(contactEmail, artistName, formData));
+      setFeedbackMessage('Pengiriman otomatis sedang terkendala. Silakan kirim langsung melalui aplikasi email Anda menggunakan tombol di bawah ini:');
+    }
   };
 
   const handleChange = (e) => {
@@ -35,27 +90,41 @@ export default function ContactForm() {
     });
   };
 
+  const isSubmitting = status === 'submitting';
+
   return (
     <section className="contact-section" id="contact">
       <div className="container">
         <div className="contact-card">
           <div className="section-header" style={{ marginBottom: '2.5rem' }}>
             <div className="section-tag">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
-              <span>Booking &amp; Pertanyaan</span>
+              <span>Booking &amp; Email Direct</span>
             </div>
             <h2 className="section-title">
-              KIRIM PESAN / <span className="text-gradient">BOOKING INQUIRY</span>
+              KIRIM PESAN / <span className="text-gradient">BOOKING VIA EMAIL</span>
             </h2>
             <p className="section-subtitle">
-              Tertarik mengundang untuk event klub, festival, atau remix produksi? Kirim detail acara Anda di bawah ini.
+              Tertarik mengundang {artistName} untuk event klub, festival, atau remix produksi? Isi detail acara di bawah untuk mengirimkan booking langsung ke tim kami.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} noValidate={false}>
+            {/* Hidden honeypot field for spam protection */}
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: 'none' }}
+            />
+
             <div className="contact-form-grid">
               <div className="form-group">
                 <label htmlFor="clientName" className="form-label">
@@ -120,7 +189,7 @@ export default function ContactForm() {
                 >
                   <option value="" disabled>Pilih jenis acara…</option>
                   <option value="Club Night / DJ Performance">Club Night / DJ Performance</option>
-                  <option value="Music Festival Gig">Music Festival Gig</option>
+                  <option value="Music Festival">Music Festival</option>
                   <option value="Private / Corporate Party">Private / Corporate Party</option>
                   <option value="Remix / Music Production Project">Remix / Music Production Project</option>
                   <option value="Lainnya">Lainnya</option>
@@ -146,40 +215,43 @@ export default function ContactForm() {
             <div style={{ textAlign: 'center' }}>
               <button
                 type="submit"
-                disabled={loading}
                 className="btn btn-neon"
-                aria-label={loading ? "Sedang mengirim pesan…" : "Kirim pesan sekarang"}
+                disabled={isSubmitting}
+                aria-label={`Kirim pesan booking ke email ${contactEmail}`}
               >
-                {loading ? (
-                  <>
-                    <div className="equalizer" style={{ height: '14px', marginRight: '8px' }} aria-hidden="true">
-                      <div className="equalizer-bar" style={{ background: '#000' }}></div>
-                      <div className="equalizer-bar" style={{ background: '#000' }}></div>
-                      <div className="equalizer-bar" style={{ background: '#000' }}></div>
-                    </div>
-                    <span>Mengirim Pesan…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Kirim Pesan Sekarang</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="22" y1="2" x2="11" y2="13"></line>
-                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                  </>
-                )}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>{isSubmitting ? 'Mengirim Pesan…' : 'Kirim Pesan Sekarang'}</span>
               </button>
             </div>
 
-            {/* Async Status Notification */}
+            {/* Async Status & Fallback Mailto Button */}
             <div
               role="status"
               aria-live="polite"
               aria-atomic="true"
             >
-              {submitted && (
-                <div className="form-status-msg">
-                  <strong>Terima kasih!</strong> Pesan Anda berhasil dikirim. Tim manajemen kami akan segera membalas email Anda.
+              {status === 'success' && (
+                <div className="form-status-msg form-status-msg--success">
+                  <p style={{ margin: 0 }}>
+                    <strong>Pesan terkirim!</strong> {feedbackMessage}
+                  </p>
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div className="form-status-msg form-status-msg--error">
+                  <p style={{ marginBottom: '0.75rem' }}>
+                    <strong>Pengiriman otomatis gagal.</strong> {feedbackMessage}
+                  </p>
+                  <a
+                    href={fallbackMailtoUrl}
+                    className="btn btn-outline btn-sm"
+                  >
+                    Buka Aplikasi Email ({contactEmail})
+                  </a>
                 </div>
               )}
             </div>

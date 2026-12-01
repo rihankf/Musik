@@ -17,8 +17,8 @@ export default function About({ djData }) {
               />
             </div>
             <div className="about-badge-exp">
-              <span className="big">6+ THN</span>
-              <span className="sub">Produksi Musik</span>
+              <span className="big">25+ THN</span>
+              <span className="sub">Karir Musik</span>
             </div>
           </div>
 
@@ -33,7 +33,7 @@ export default function About({ djData }) {
             </div>
             
             <h2 className="section-title">
-              DI BALIK <span className="text-gradient">SETIAP DENTUMAN</span>
+              THE ART OF SOUNDS
             </h2>
             
             <p className="about-bio-text">{djData.fullBio}</p>

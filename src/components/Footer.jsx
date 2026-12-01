@@ -6,7 +6,7 @@ export default function Footer({ djData }) {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#home" className="nav-brand" style={{ marginBottom: '0.5rem' }} aria-label={`${djData.artistName} - Beranda`}>
+            <a href="#home" className="nav-brand" style={{ marginBottom: '0.5rem' }} aria-label={`${djData.artistName} - Home`}>
               <div className="nav-logo-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <line x1="12" y1="2" x2="12" y2="22"></line>
@@ -39,6 +39,20 @@ export default function Footer({ djData }) {
               </svg>
             </a>
             <a
+              href={djData.socialLinks.appleMusic}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-btn"
+              aria-label="Profil Artis Resmi Apple Music"
+              title="Apple Music"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" fill="currentColor" />
+                <circle cx="18" cy="16" r="3" fill="currentColor" />
+              </svg>
+            </a>
+            <a
               href={djData.socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -65,24 +79,12 @@ export default function Footer({ djData }) {
                 <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
               </svg>
             </a>
-            <a
-              href={djData.socialLinks.soundcloud}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-btn"
-              aria-label="Koleksi Musik SoundCloud"
-              title="SoundCloud"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M12 2a10 10 0 0 0-7.54 16.58A6 6 0 0 0 9 22h9a5 5 0 0 0 2-9.59A10 10 0 0 0 12 2z"></path>
-              </svg>
-            </a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2024–2025 {djData.artistName}. All Rights Reserved. Music distributed via Spotify &amp; Global Platforms.</p>
-          <p>Built with Cyber Neon Night UI.</p>
+          <p>&copy; 2024–2025 {djData.artistName}. All Rights Reserved. Music distributed via Spotify, Apple Music &amp; Global Platforms.</p>
+          
         </div>
       </div>
     </footer>
