@@ -31,7 +31,7 @@ export const DJ_DATA = {
 
   contact: {
     email: "voguerecdjphillips@gmail.com",
-    web3formsAccessKey: "a9560922-631a-47a9-80d3-60011da8e4fd",
+    whatsapp: "6281388008334",
     management: "Phillips Artist Management",
     location: "Bandung / Jakarta, Indonesia"
   }

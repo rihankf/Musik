@@ -1222,19 +1222,9 @@ h1, h2, h3, h4 {
   text-align: center;
   font-weight: 600;
   font-size: 0.95rem;
-  background: rgba(0, 242, 254, 0.12);
-  border: 1px solid var(--cyan-neon);
+  background: rgba(30, 215, 96, 0.15);
+  border: 1px solid var(--spotify-green);
   color: #fff;
-}
-
-.form-status-msg--success {
-  background: rgba(0, 242, 254, 0.12);
-  border-color: var(--cyan-neon);
-}
-
-.form-status-msg--error {
-  background: rgba(250, 36, 60, 0.14);
-  border-color: var(--apple-music-red);
 }
 
 /* ===================================================================
