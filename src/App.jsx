@@ -74,6 +74,7 @@ export default function App() {
       <Navbar
         artistName={DJ_DATA.artistName}
         spotifyUrl={DJ_DATA.socialLinks.spotify}
+        logoUrl={DJ_DATA.heroLogo}
       />
 
       <main id="main-content">

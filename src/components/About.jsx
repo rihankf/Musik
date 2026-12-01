@@ -9,16 +9,21 @@ export default function About({ djData }) {
           <div className="about-image-card">
             <div className="about-image-inner">
               <img
-                src="/assets/dj-avatar.svg"
-                alt={`Potret profil visual ${djData.artistName}`}
+                src={djData.aboutPhoto || '/assets/dj-phillips-photo.jpg'}
+                alt={`Foto resmi ${djData.artistName}`}
                 width="440"
                 height="513"
                 loading="lazy"
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith('/assets/dj-avatar.svg')) {
+                    e.currentTarget.src = '/assets/dj-avatar.svg';
+                  }
+                }}
               />
             </div>
             <div className="about-badge-exp">
-              <span className="big">25+ THN</span>
-              <span className="sub">Karir Musik</span>
+              <span className="big">18+</span>
+              <span className="sub">Music</span>
             </div>
           </div>
 

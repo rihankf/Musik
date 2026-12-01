@@ -8,6 +8,7 @@ export const DJ_DATA = {
   artistName: "DJ PHILLIPS",
   realName: "",
   heroLogo: "/assets/logo-voguerec.jpeg",
+  aboutPhoto: "/assets/dj-phillips-photo.jpg",
   tagline: "Electronic Music Producer & Live DJ",
   subTagline: "House • Electronic • Dance & Pop",
   shortBio: "Blending emotional melodic harmonies with high-energy electronic beats and powerful basslines. Explore and experience the full collection of original productions, exclusive remixes, and curated DJ compilations. Stream the music and discover the complete sound of DJ Phillips Vogue Rec directly on Spotify, Apple Music and more.",

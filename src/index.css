@@ -403,12 +403,18 @@ h1, h2, h3, h4 {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--cyan-neon), var(--purple-neon));
+  background: #eff9f1;
+  padding: 2px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000;
   box-shadow: 0 0 18px var(--cyan-glow);
+}
+.nav-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .nav-brand-text {
@@ -1070,6 +1076,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .about-badge-exp {
