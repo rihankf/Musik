@@ -35,6 +35,7 @@ export default function ContactForm({ djData }) {
   const [fallbackMailtoUrl, setFallbackMailtoUrl] = useState('');
 
   const contactEmail = djData?.contact?.email || 'voguerecdjphillips@gmail.com';
+  const web3formsAccessKey = djData?.contact?.web3formsAccessKey || 'a9560922-631a-47a9-80d3-60011da8e4fd';
   const artistName = djData?.artistName || 'DJ PHILLIPS';
 
   const handleSubmit = async (e) => {
@@ -45,41 +46,51 @@ export default function ContactForm({ djData }) {
     setFeedbackMessage('');
     setFallbackMailtoUrl('');
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
+        signal: controller.signal,
         body: JSON.stringify({
+          access_key: web3formsAccessKey,
+          subject: `Booking / Kolaborasi Baru - ${formData.name} (${formData.type})`,
+          from_name: `${artistName} Official Website`,
+          replyto: formData.email,
           name: formData.name,
           email: formData.email,
-          date: formData.date || '-',
-          type: formData.type,
+          event_date: formData.date || '-',
+          event_type: formData.type,
           message: formData.message,
-          _subject: `Booking / Kolaborasi Baru - ${formData.name} (${formData.type})`,
-          _replyto: formData.email,
-          _template: 'table',
-          _honey: honeypot
+          botcheck: Boolean(honeypot)
         })
       });
 
       const result = await response.json().catch(() => ({}));
-      const isSuccess = response.ok && result.success !== false && result.success !== 'false';
+      const isSuccess = response.ok && result.success === true;
 
       if (!isSuccess) {
         throw new Error(result.message || 'Gagal mengirim pesan melalui layanan email.');
       }
 
       setStatus('success');
-      setFeedbackMessage(`Pesan booking Anda berhasil dikirim ke ${contactEmail}. Kami akan segera menghubungi Anda kembali.`);
+      setFeedbackMessage('Pesan booking Anda berhasil dikirim. Kami akan segera menghubungi Anda kembali.');
       setFormData(INITIAL_FORM_DATA);
       setHoneypot('');
-    } catch {
+    } catch (err) {
       setStatus('error');
       setFallbackMailtoUrl(buildMailtoUrl(contactEmail, artistName, formData));
-      setFeedbackMessage('Pengiriman otomatis sedang terkendala. Silakan kirim langsung melalui aplikasi email Anda menggunakan tombol di bawah ini:');
+      const detail = err?.name === 'AbortError'
+        ? 'Koneksi ke server email melebihi batas waktu.'
+        : (err?.message || 'Pengiriman otomatis sedang terkendala.');
+      setFeedbackMessage(`${detail} Silakan kirim langsung melalui aplikasi email Anda menggunakan tombol di bawah ini:`);
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -116,7 +127,7 @@ export default function ContactForm({ djData }) {
             {/* Hidden honeypot field for spam protection */}
             <input
               type="text"
-              name="_honey"
+              name="botcheck"
               value={honeypot}
               onChange={(e) => setHoneypot(e.target.value)}
               tabIndex={-1}
